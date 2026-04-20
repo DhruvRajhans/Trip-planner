@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Group Trip Planner — Spiritual Friends 2025</title>
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Neutral palette */
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f6f5f1;
+    --color-background-tertiary: #eeece5;
+    --color-border-tertiary: #e5e2d8;
+    --color-border-secondary: #cfcbbd;
+    --color-text-primary: #1f1f1d;
+    --color-text-secondary: #6b6a63;
+    --color-text-muted: #8a8880;
+
+    /* Brand / accent */
+    --color-primary: #0C447C;
+    --color-primary-hover: #0a3868;
+    --color-primary-contrast: #ffffff;
+    --color-danger: #b3261e;
+    --color-danger-hover: #8f1e18;
+
+    /* Spacing scale (8 / 16 / 24 / 32) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+
+    --transition: 0.2s ease;
+  }
+
+  /* ---------- Reset ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background: var(--color-background-secondary);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Layout ---------- */
+  .page {
+    padding: var(--space-3) var(--space-2);
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ---------- Typography ---------- */
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    color: var(--color-text-primary);
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-3);
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: var(--space-3) 0 var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: var(--space-3) 0 var(--space-1);
+    color: var(--color-text-primary);
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-1);
+  }
+  strong { color: var(--color-text-primary); font-weight: 600; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+    padding: 4px;
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab {
+    flex: 1 1 auto;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+  }
+  .tab:hover {
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+  }
+  .tab:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .tab.active {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    border-color: var(--color-primary);
+  }
+  .tab.active:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-primary-contrast);
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--radius-md);
+    background: var(--color-background-primary);
+    margin-bottom: var(--space-2);
+  }
+  table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-secondary);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    position: sticky;
+    top: 0;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+    vertical-align: top;
+    font-size: 14px;
+  }
+  tbody tr:nth-child(even) td { background: var(--color-background-secondary); }
+  tbody tr:hover td { background: var(--color-background-tertiary); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .badge-blue   { background: #E6F1FB; color: #0C447C; }
+  .badge-teal   { background: #E1F5EE; color: #085041; }
+  .badge-amber  { background: #FAEEDA; color: #633806; }
+  .badge-green  { background: #EAF3DE; color: #27500A; }
+  .badge-coral  { background: #FAECE7; color: #4A1B0C; }
+  .badge-purple { background: #EEEDFE; color: #26215C; }
+  .badge-gray   { background: #F1EFE8; color: #2C2C2A; }
+
+  /* ---------- Cards ---------- */
+  .card, .card-top {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .card:hover, .card-top:hover { box-shadow: var(--shadow-md); }
+  .card-top {
+    border: 2px solid var(--color-primary);
+    background: linear-gradient(180deg, #F3F7FC 0%, #ffffff 60%);
+  }
+
+  .dest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin-bottom: var(--space-1);
+    flex-wrap: wrap;
+  }
+  .dest-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .rating {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    padding: 2px 10px;
+    background: var(--color-background-secondary);
+    border-radius: 20px;
+  }
+  .rating-high { color: #085041; background: #E1F5EE; }
+  .rating-mid  { color: #633806; background: #FAEEDA; }
+
+  .meta-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-1);
+  }
+
+  .detail-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin-top: var(--space-2);
+    margin-bottom: 4px;
+  }
+  .detail-text {
+    font-size: 15px;
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    margin-bottom: var(--space-1);
+  }
+
+  .warning {
+    font-size: 13px;
+    color: #633806;
+    background: #FAEEDA;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-1);
+    border-left: 3px solid #C98A2B;
+  }
+  .tip {
+    font-size: 13px;
+    color: #085041;
+    background: #E1F5EE;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-1);
+    border-left: 3px solid #22886C;
+  }
+
+  /* ---------- Centroid / callout ---------- */
+  .centroid {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: var(--space-2);
+    color: var(--color-text-primary);
+  }
+
+  /* ---------- Itinerary ---------- */
+  .itinerary-day {
+    border-left: 3px solid var(--color-primary);
+    padding: 4px 0 4px var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .day-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+  .day-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--color-text-primary);
+  }
+
+  /* ---------- Comparison "table" ---------- */
+  .comparison {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--radius-md);
+    background: var(--color-background-primary);
+    margin-bottom: var(--space-3);
+  }
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+    gap: var(--space-1);
+    padding: 12px var(--space-2);
+    border-bottom: 1px solid var(--color-border-tertiary);
+    font-size: 14px;
+    align-items: center;
+    min-width: 520px;
+  }
+  .comparison-row:last-child { border-bottom: none; }
+  .comparison-header {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+  }
+  .winner-row {
+    background: #E6F1FB;
+    font-weight: 600;
+  }
+
+  /* ---------- Budget grid ---------- */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .budget-card {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    transition: box-shadow var(--transition);
+  }
+  .budget-card:hover { box-shadow: var(--shadow-sm); }
+  .budget-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin-bottom: 6px;
+  }
+  .budget-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+  .budget-card p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Buttons (generic) ---------- */
+  button { font-family: inherit; }
+  .btn {
+    min-height: 48px;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+  .btn-primary:hover { background: var(--color-primary-hover); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .btn-secondary:hover { background: #eef3fa; }
+  .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+  /* ---------- Tablet (≥768px) ---------- */
+  @media (min-width: 768px) {
+    .page { padding: var(--space-4) var(--space-3); }
+    h1 { font-size: 26px; }
+    .subtitle { font-size: 15px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 17px; }
+    .tab { flex: 0 1 auto; }
+    .budget-grid { grid-template-columns: 1fr 1fr; }
+    .dest-name { font-size: 18px; }
+  }
+
+  /* ---------- Desktop (≥1024px) ---------- */
+  @media (min-width: 1024px) {
+    .budget-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+  <header>
+    <h1>Group Trip Planner — Spiritual Friends 2025</h1>
+    <p class="subtitle">8 members · First week of June · Mid-range budget · Train-primary travel</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Trip planning phases">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="phase1" onclick="showSection('phase1', this)">Who & Where</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="phase2" onclick="showSection('phase2', this)">Destinations</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="phase3" onclick="showSection('phase3', this)">Travel Plan</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="final" onclick="showSection('final', this)">Final Pick</button>
+  </nav>
+
+  <!-- PHASE 1 -->
+  <section id="phase1" class="section active" role="tabpanel" aria-label="Who and where - group geographic mapping">
+    <h2>Geographic mapping</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">City</th><th scope="col">State</th><th scope="col">Lat</th><th scope="col">Long</th><th scope="col">Cluster</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Saurav Rajhans</td><td>Pune</td><td>Maharashtra</td><td>18.5°N</td><td>73.8°E</td><td><span class="badge badge-coral">Pune</span></td></tr>
+          <tr><td>2</td><td>Omm Tangale</td><td>Nagpur</td><td>Maharashtra</td><td>21.1°N</td><td>79.1°E</td><td><span class="badge badge-amber">Nagpur</span></td></tr>
+          <tr><td>3</td><td>Rishabh Gupta</td><td>Lucknow</td><td>Uttar Pradesh</td><td>26.8°N</td><td>80.9°E</td><td><span class="badge badge-gray">Standalone</span></td></tr>
+          <tr><td>4</td><td>Ravi Nagar</td><td>Pune</td><td>Maharashtra</td><td>18.5°N</td><td>73.8°E</td><td><span class="badge badge-coral">Pune</span></td></tr>
+          <tr><td>5</td><td>Parvesh Gogal</td><td>Chandigarh</td><td>Punjab</td><td>30.7°N</td><td>76.7°E</td><td><span class="badge badge-gray">Standalone</span></td></tr>
+          <tr><td>6</td><td>Mukesh</td><td>Nagpur</td><td>Maharashtra</td><td>21.1°N</td><td>79.1°E</td><td><span class="badge badge-amber">Nagpur</span></td></tr>
+          <tr><td>7</td><td>Aman Vaide</td><td>Noida</td><td>Uttar Pradesh</td><td>28.5°N</td><td>77.3°E</td><td><span class="badge badge-blue">NCR</span></td></tr>
+          <tr><td>8</td><td>Vinay Aggarwal</td><td>Delhi</td><td>Delhi</td><td>28.6°N</td><td>77.2°E</td><td><span class="badge badge-blue">NCR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="centroid">
+      <strong>Geographic centroid:</strong> 24.2°N, 77.2°E — falls in <strong>central Madhya Pradesh</strong>, roughly the Bhopal–Hoshangabad–Sagar belt. This is the mathematical midpoint of the group.<br><br>
+      <strong>Natural clusters:</strong> Pune SW (Saurav, Ravi) · Nagpur Central (Omm, Mukesh) · NCR North (Aman, Vinay) · Standalone outliers: Rishabh (Lucknow, east) and Parvesh (Chandigarh, far north).<br><br>
+      <strong>Sweet spot zone:</strong> Central/north-central India. Destinations that fall within a ~400km radius of the centroid — particularly in MP, southern Uttarakhand, or western UP — will balance travel burden most fairly. Going too far north disadvantages Pune/Nagpur; going too far south disadvantages Delhi/Chandigarh.
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section id="phase2" class="section" role="tabpanel" aria-label="Destination discovery and comparison">
+    <h2>Destination discovery</h2>
+    <p>Eight destinations evaluated across geographic centrality, scenic beauty, June weather, group vibe, and honest downsides.</p>
+
+    <!-- Destination 1 -->
+    <article class="card-top">
+      <div class="dest-header">
+        <div class="dest-name">1. Pachmarhi, Madhya Pradesh</div>
+        <div class="rating rating-high" aria-label="Rating 9 out of 10">⭐ 9/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-teal">Top pick</span>
+        <span class="badge badge-green">Most central</span>
+        <span class="badge badge-blue">June-safe</span>
+        <span class="badge badge-purple">Hill station 1,067m</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">MP's only hill station sits on a sandstone plateau inside Satpura Tiger Reserve. Dramatic waterfalls (Bee Falls, Rajat Prapat — India's highest), gorges, cave paintings (Pandav Gufa), and dense sal forests. Handi Khoh is a 300-ft sheer gorge locals call the "Grand Canyon of India." The light at dawn here, filtering through mist and forest, is genuinely otherworldly.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">22–30°C in early June. Pre-monsoon; occasional afternoon showers that make the valley lush and cool. The forests turn intensely green. Monsoon typically arrives around June 10–15, so the first week is the perfect window — you get the beauty without the full rain.</div>
+      <div class="detail-label">Why it works for this group</div>
+      <div class="detail-text">A reading/thinking group will love the morning mists, forested trails, and the rare quiet of a hill station that's not yet overrun. Guesthouses and forest rest houses available at mid-range prices. Plenty of open verandas for long philosophical conversations. The Mahadeo Temple on Chauragarh peak (a 5km trek) offers a genuine spiritual hike.</div>
+      <div class="detail-label">Geographic position</div>
+      <div class="detail-text">Dead center of India — ~440km from Nagpur, ~520km from Pune, ~700km from Delhi, ~600km from Lucknow, ~950km from Chandigarh. Best balanced for all members.</div>
+      <div class="warning">⚠ Downsides: Roads from Pipariya railway station are 52km of mountain road (take a shared jeep or auto). Limited ATMs — carry cash. Very limited mobile connectivity in some areas.</div>
+      <div class="tip">✦ Ashtavakra Gita connection: The Satpura forests are the kind of solitude from which the Gita's non-dual awareness emerges naturally. No formal connection, but the setting — isolated, forested, ancient — is exactly the world the Gita's dialogues emerge from.</div>
+    </article>
+
+    <!-- Destination 2 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">2. Rishikesh, Uttarakhand</div>
+        <div class="rating rating-high" aria-label="Rating 8.5 out of 10">8.5/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-blue">Philosophically rich</span>
+        <span class="badge badge-purple">Ganga + ashrams</span>
+        <span class="badge badge-amber">Skewed north</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">The Ganga at Rishikesh is unlike anywhere else — jade-green, fast, cold, flanked by the Himalayas beginning their rise. Laxman Jhula swaying over the river, the evening Ganga Aarti at Triveni Ghat, the forests of the Rajaji range behind. Rishikesh is both ancient and surprisingly walkable.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">28–36°C, with occasional afternoon showers. The Char Dham crowd has mostly dispersed by early June. The river is beginning to swell with snowmelt — striking to see. Warm, but the river breeze makes evenings lovely.</div>
+      <div class="detail-label">Why it works for this group</div>
+      <div class="detail-text">Advaita Vedanta lives here. The Swarg Ashram area has multiple small reading/meditation retreats. Gita Bhavan near Ram Jhula has one of the most extensive collections of Vedanta texts in India. Riverside guesthouses (₹800–2000/night) are perfect for a group of thinkers. Cafes, silent ghats, yoga shala spaces ideal for morning satsang.</div>
+      <div class="detail-label">Geographic position</div>
+      <div class="detail-text">Northern India — excellent for Chandigarh (3–4 hrs), Delhi/Noida (5–6 hrs), Lucknow (7–8 hrs). But Pune/Nagpur face 22–28 hour journeys. Works if the south cluster is willing to treat it as a longer trip.</div>
+      <div class="warning">⚠ Downsides: Significantly disadvantages Pune and Nagpur members (24+ hrs travel). Early June brings some heat and humidity. Rishikesh proper is increasingly touristy — stay slightly upstream or in Swarg Ashram to avoid the backpacker scene.</div>
+      <div class="tip">✦ Ashtavakra Gita connection: Very direct. The Gita is a dialogue on the banks of the Ganga between Ashtavakra and Janaka — Rishikesh is one of the most authentic places to revisit that conversation. Gita Bhavan has Swami Chinmayananda's commentary in its library.</div>
+    </article>
+
+    <!-- Destination 3 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">3. Lansdowne, Uttarakhand</div>
+        <div class="rating rating-mid" aria-label="Rating 7.5 out of 10">7.5/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-teal">Offbeat gem</span>
+        <span class="badge badge-green">Very quiet</span>
+        <span class="badge badge-amber">North-skewed</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">A tiny Garhwal hill town at 1,706m that escaped commercialization. Pine and oak forests, views of the Himalayan snowline, near-empty trails, no large hotels. The kind of place where you can hear yourself think. In early June the rhododendrons are still in late bloom.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">18–26°C. One of the most pleasant June destinations in India. Light showers possible, but the cool air and misty mornings are beautiful. No crowds — June is actually Lansdowne's best month.</div>
+      <div class="detail-label">Why it works for this group</div>
+      <div class="detail-text">A philosophy group needs silence, and Lansdowne has it. No major tourist circuit, no hawkers, no rush. Guesthouses (₹800–1500/night) are genuinely peaceful. The Tip n Top viewpoint and Bhim Pakoda offer great morning walks. The town is small enough that the group becomes its own world.</div>
+      <div class="warning">⚠ Downsides: North-skewed — Pune/Nagpur face 28–30 hour journeys. Limited food variety (small dhabas + one or two restaurants). Nearest rail: Kotdwar (40km), then a winding road. Requires pre-coordination on guesthouses.</div>
+    </article>
+
+    <!-- Destination 4 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">4. Amarkantak, MP/Chhattisgarh border</div>
+        <div class="rating rating-mid" aria-label="Rating 7 out of 10">7/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-purple">Source of Narmada</span>
+        <span class="badge badge-teal">Spiritual + forested</span>
+        <span class="badge badge-green">Offbeat</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">A plateau at 1,048m where three rivers originate — Narmada, Son, and Johila. Dense Sal forest, waterfalls (Kapildhara, Dudh Dhara), and the feeling of being at a source — geographically, spiritually. Small, quiet, and entirely outside the tourist circuit.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">24–30°C with the altitude keeping things manageable. Pre-monsoon greenery is extraordinary. Light showers add to the atmosphere rather than disrupting travel.</div>
+      <div class="detail-label">Why it works for this group</div>
+      <div class="detail-text">The Narmada source (Narmada Udgam) is a place of genuine philosophical weight — the river is considered self-purifying in Hindu thought, and Shankaracharya spent time here. Advaita Math is located in Amarkantak. The combination of forest, plateau, and sacred geography is rare.</div>
+      <div class="warning">⚠ Downsides: Connectivity is challenging — nearest station is Pendra Road (75km) or Anuppur (45km). Delhi cluster faces 18–20 hour journeys. Limited accommodation options. Best suited if the group is comfortable with basic stays.</div>
+      <div class="tip">✦ Strongest spiritual connection of all options. Adi Shankaracharya is believed to have visited and meditated here. The Advaita Vedanta lineage runs directly through this place.</div>
+    </article>
+
+    <!-- Destination 5 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">5. Nainital / Bhimtal, Uttarakhand</div>
+        <div class="rating rating-mid" aria-label="Rating 7 out of 10">7/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-blue">Lake beauty</span>
+        <span class="badge badge-green">June-suitable</span>
+        <span class="badge badge-amber">North-skewed</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">Nainital's emerald lake ringed by forested hills is one of India's iconic hill vistas. Bhimtal (10km away) is quieter, less crowded, and has an island café in the middle of the lake. The Kumaon hills in June are intensely green. Mukteshwar (28km) adds dramatic Himalayan views.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">18–26°C. June is peak green season with light showers. Nainital itself can be crowded on weekends — Bhimtal or Sattal are better choices for a reflective group.</div>
+      <div class="warning">⚠ Downsides: Nainital is heavily touristy in June — go to Bhimtal or Sattal instead. Long journey for Pune/Nagpur (24–26 hrs). Road travel from Kathgodam station can be slow.</div>
+    </article>
+
+    <!-- Destination 6 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">6. Bir Billing, Himachal Pradesh</div>
+        <div class="rating rating-mid" aria-label="Rating 6.5 out of 10">6.5/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-purple">Buddhist vibes</span>
+        <span class="badge badge-teal">Mountain beauty</span>
+        <span class="badge badge-amber">North-skewed</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">Bir is a small Tibetan settlement in the Kangra Valley backed by the Dhauladhar peaks. Tibetan monasteries, prayer flags, paragliding, and pine forests. Billing (14km) offers sweeping views of the entire valley. The meditation centres here are excellent.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">18–28°C with possible afternoon showers. Pleasant enough but the pre-monsoon can bring some overcast days that reduce visibility of the Dhauladhar.</div>
+      <div class="warning">⚠ Downsides: Strongly favors north India cluster. Pune/Nagpur face 30–32 hour journeys via Delhi. Limited direct trains.</div>
+    </article>
+
+    <!-- Destination 7 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">7. Orchha, Madhya Pradesh</div>
+        <div class="rating rating-mid" aria-label="Rating 6 out of 10">6/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-amber">Heritage rich</span>
+        <span class="badge badge-green">Most central</span>
+        <span class="badge badge-coral">June heat risk</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">A medieval town on the Betwa River that time forgot — Mughal-era cenotaphs, Bundela palaces, a river where gharials and vultures coexist. The Ram Raja Temple is the only temple in India where Ram is worshipped as a king. Surreal and historically deep.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">36–42°C in early June. This is the honest dealbreaker. Orchha is geographically central but the heat in June makes outdoor exploration brutal and potentially unsafe.</div>
+      <div class="warning">⚠ Not recommended for June despite its beauty. The heat (38–42°C) would make it an endurance trip rather than a pleasurable one. Consider in winter instead.</div>
+    </article>
+
+    <!-- Destination 8 -->
+    <article class="card">
+      <div class="dest-header">
+        <div class="dest-name">8. Chikhaldara, Maharashtra</div>
+        <div class="rating rating-mid" aria-label="Rating 6 out of 10">6/10</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-coral">Closest for Pune/Nagpur</span>
+        <span class="badge badge-green">Coffee country</span>
+        <span class="badge badge-amber">Far for north cluster</span>
+      </div>
+      <div class="detail-label">Why it is beautiful</div>
+      <div class="detail-text">Maharashtra's only coffee-growing hill station at 1,118m. Gavilgad and Narnala forts, Bhimkund (where Bhima washed his hands after killing Kichaka), sweeping plateau views, and the beautiful Semadoh lake inside Melghat Tiger Reserve nearby. Genuinely offbeat and undervisited.</div>
+      <div class="detail-label">June weather</div>
+      <div class="detail-text">22–30°C in early June. Pre-monsoon showers keep it lush. The coffee farms are beautiful in this season.</div>
+      <div class="warning">⚠ Strongly favors Pune and Nagpur (3–5 hrs) but disadvantages Delhi, Chandigarh, and Lucknow (18–24 hrs). Best for a smaller sub-group meet rather than an 8-person national gathering.</div>
+    </article>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section id="phase3" class="section" role="tabpanel" aria-label="Travel logistics for top 3 destinations">
+    <h2>Travel logistics — top 3 destinations</h2>
+    <p>Full travel analysis for Pachmarhi, Rishikesh, and Lansdowne. All times are one-way train + last-mile transport.</p>
+
+    <h3>Pachmarhi (via Pipariya Junction, 52 km)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Member</th><th scope="col">From</th><th scope="col">Travel time</th><th scope="col">Travel days</th><th scope="col">Key route</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saurav & Ravi</td><td>Pune</td><td>~10–11 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Pune → Itarsi (Udyan/LTT Exp, ~9h) + shared jeep to Pachmarhi</td></tr>
+          <tr><td>Omm & Mukesh</td><td>Nagpur</td><td>~5–6 hrs</td><td><span class="badge badge-green">0.5 day</span></td><td>Nagpur → Pipariya (via Jabalpur/Itarsi, ~5h) + jeep 52km</td></tr>
+          <tr><td>Rishabh</td><td>Lucknow</td><td>~10–12 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Lucknow → Jabalpur (Prayagraj Exp, ~7h) → Pipariya (+3h)</td></tr>
+          <tr><td>Parvesh</td><td>Chandigarh</td><td>~18–20 hrs</td><td><span class="badge badge-amber">1.5 days</span></td><td>Chandigarh → Delhi (~4h) → Bhopal (~8h) → Pipariya (~2h)</td></tr>
+          <tr><td>Aman</td><td>Noida</td><td>~13–14 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Delhi → Bhopal (Shatabdi/Rajdhani ~8h) → Pipariya + jeep</td></tr>
+          <tr><td>Vinay</td><td>Delhi</td><td>~13–14 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Delhi → Bhopal/Itarsi → Pipariya (same as Noida)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="centroid">
+      <strong>Exploration time:</strong> Min 3 days · Recommended 4 days · Key spots: Bee Falls, Rajat Prapat, Handi Khoh, Priyadarshini Point, Pandav Caves, Chauragarh Trek<br><br>
+      <strong>Total trip (Pachmarhi):</strong> 1.5 days max travel × 2 + 4 days = <strong>7 days</strong> recommended (minimum: 6 days)
+    </div>
+
+    <h3>Rishikesh (via Haridwar, 25 km)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Member</th><th scope="col">From</th><th scope="col">Travel time</th><th scope="col">Travel days</th><th scope="col">Key route</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saurav & Ravi</td><td>Pune</td><td>~26–28 hrs</td><td><span class="badge badge-coral">2 days</span></td><td>Pune → Delhi (Rajdhani, ~24h) → Haridwar (~4h)</td></tr>
+          <tr><td>Omm & Mukesh</td><td>Nagpur</td><td>~22–24 hrs</td><td><span class="badge badge-coral">1.5–2 days</span></td><td>Nagpur → Delhi (~18h) → Haridwar Janshatabdi (~4h)</td></tr>
+          <tr><td>Rishabh</td><td>Lucknow</td><td>~7–8 hrs</td><td><span class="badge badge-green">0.5–1 day</span></td><td>Lucknow → Haridwar Express (~7h) direct</td></tr>
+          <tr><td>Parvesh</td><td>Chandigarh</td><td>~3–4 hrs</td><td><span class="badge badge-green">0.5 day</span></td><td>Chandigarh → Haridwar (Shatabdi/intercity, ~3.5h)</td></tr>
+          <tr><td>Aman</td><td>Noida</td><td>~5–6 hrs</td><td><span class="badge badge-green">0.5 day</span></td><td>Delhi → Haridwar (Jan Shatabdi / multiple trains, ~5h)</td></tr>
+          <tr><td>Vinay</td><td>Delhi</td><td>~5–6 hrs</td><td><span class="badge badge-green">0.5 day</span></td><td>Delhi → Haridwar (same as Noida)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="centroid">
+      <strong>Exploration time:</strong> Min 3 days · Recommended 4 days · Key spots: Ganga ghats, Laxman Jhula, Gita Bhavan, Rajaji forest walk, Beatles Ashram, evening aarti<br><br>
+      <strong>Total trip (Rishikesh):</strong> 2 days max travel × 2 + 4 days = <strong>8 days</strong> recommended (minimum: 7 days)
+    </div>
+
+    <h3>Lansdowne (via Kotdwar, 40 km)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Member</th><th scope="col">From</th><th scope="col">Travel time</th><th scope="col">Travel days</th><th scope="col">Key route</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saurav & Ravi</td><td>Pune</td><td>~28–30 hrs</td><td><span class="badge badge-coral">2 days</span></td><td>Pune → Delhi (~24h) → Kotdwar (~4h) + road 40km</td></tr>
+          <tr><td>Omm & Mukesh</td><td>Nagpur</td><td>~22–24 hrs</td><td><span class="badge badge-coral">1.5–2 days</span></td><td>Nagpur → Delhi (~18h) → Kotdwar (~4h)</td></tr>
+          <tr><td>Rishabh</td><td>Lucknow</td><td>~12–14 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Lucknow → Haridwar (~7h) → Kotdwar by road (~2h)</td></tr>
+          <tr><td>Parvesh</td><td>Chandigarh</td><td>~5–6 hrs</td><td><span class="badge badge-green">0.5 day</span></td><td>Chandigarh → Haridwar → Kotdwar road</td></tr>
+          <tr><td>Aman & Vinay</td><td>Delhi/Noida</td><td>~7–8 hrs</td><td><span class="badge badge-teal">1 day</span></td><td>Delhi → Kotdwar (Aastha/local trains, ~5h) + road 40km</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="centroid">
+      <strong>Exploration time:</strong> Min 2 days · Recommended 3 days · Key spots: Tip n Top, Bhim Pakoda, Durga Devi Temple, Tarkeshwar Mahadev (24km), forest trails<br><br>
+      <strong>Total trip (Lansdowne):</strong> 2 days max travel × 2 + 3 days = <strong>7 days</strong> recommended (minimum: 6 days)
+    </div>
+  </section>
+
+  <!-- FINAL RECOMMENDATION -->
+  <section id="final" class="section" role="tabpanel" aria-label="Final recommendation and itinerary">
+    <h2>Comparison & recommendation</h2>
+
+    <div class="comparison">
+      <div class="comparison-row comparison-header">
+        <div>Destination</div><div>Beauty</div><div>June weather</div><div>Max travel</div><div>Min trip</div>
+      </div>
+      <div class="comparison-row winner-row">
+        <div><strong>Pachmarhi, MP</strong> ⭐</div><div>9/10</div><div>Excellent</div><div>1.5 days</div><div>6 days</div>
+      </div>
+      <div class="comparison-row">
+        <div>Rishikesh, UK</div><div>8.5/10</div><div>Good</div><div>2 days</div><div>7 days</div>
+      </div>
+      <div class="comparison-row">
+        <div>Lansdowne, UK</div><div>7.5/10</div><div>Excellent</div><div>2 days</div><div>7 days</div>
+      </div>
+      <div class="comparison-row">
+        <div>Amarkantak, MP</div><div>7.5/10</div><div>Good</div><div>1.5 days</div><div>6 days</div>
+      </div>
+    </div>
+
+    <article class="card-top">
+      <div class="dest-header">
+        <div class="dest-name">🏆 #1 Recommendation: Pachmarhi, Madhya Pradesh</div>
+      </div>
+      <p style="margin-top:0.5rem">Pachmarhi wins because it is the only destination that is genuinely central (not skewed north or south), has reliably excellent June weather at 1,067m altitude, offers deep natural beauty, and keeps total trip length manageable for everyone. Rishikesh is philosophically richer but asks Pune and Nagpur to take a significantly longer trip. Pachmarhi asks the most of Parvesh from Chandigarh — but that's 1.5 days, not 2.</p>
+    </article>
+
+    <h3>Individual departure plan</h3>
+    <p>Target: everyone arrives in Pachmarhi by evening of <strong>June 2nd</strong>. Group days: June 2–6. Departures: June 6 afternoon.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Member</th><th scope="col">Depart</th><th scope="col">Route</th><th scope="col">Arrive Pipariya</th><th scope="col">Arrive Pachmarhi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saurav & Ravi (Pune)</td><td>June 1, evening</td><td>Pune → Itarsi overnight train</td><td>June 2, morning</td><td>June 2, afternoon</td></tr>
+          <tr><td>Omm & Mukesh (Nagpur)</td><td>June 2, morning</td><td>Nagpur → Pipariya direct</td><td>June 2, afternoon</td><td>June 2, late afternoon</td></tr>
+          <tr><td>Rishabh (Lucknow)</td><td>June 1, night</td><td>Lucknow → Jabalpur → Pipariya</td><td>June 2, morning–noon</td><td>June 2, afternoon</td></tr>
+          <tr><td>Parvesh (Chandigarh)</td><td>June 1, morning</td><td>Chandigarh → Delhi → Bhopal → Pipariya</td><td>June 2, morning</td><td>June 2, afternoon</td></tr>
+          <tr><td>Aman (Noida)</td><td>June 1, evening</td><td>Delhi → Bhopal (Shatabdi/Rajdhani) → Pipariya</td><td>June 2, morning</td><td>June 2, afternoon</td></tr>
+          <tr><td>Vinay (Delhi)</td><td>June 1, evening</td><td>Delhi → Bhopal → Pipariya (same train as Aman)</td><td>June 2, morning</td><td>June 2, afternoon</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Sample day-by-day itinerary</h3>
+
+    <div class="itinerary-day">
+      <div class="day-label">Day 1 · June 2</div>
+      <div class="day-title">Arrivals & settling in</div>
+      <p>Members trickle in through the afternoon. Check into guesthouse (book together — Forest Rest House Bison Lodge or Hotel Highlands). Evening walk to Priyadarshini Point for sunset over the Satpura valley. Group dinner at the guesthouse. First satsang: each person shares why they came.</p>
+    </div>
+
+    <div class="itinerary-day">
+      <div class="day-label">Day 2 · June 3</div>
+      <div class="day-title">Falls & caves — Pandav Gufa circuit</div>
+      <p>Morning: Pandav Caves (ancient rock-cut caves), Bee Falls (beautiful 35m waterfall in forest), Apsara Vihar pool. Afternoon: rest and reading. Evening: philosophical discussion — suggested reading: Chapter 1 of Ashtavakra Gita ("Janaka asks: How is liberation attained?").</p>
+    </div>
+
+    <div class="itinerary-day">
+      <div class="day-label">Day 3 · June 4</div>
+      <div class="day-title">Chauragarh Trek — the day of effort</div>
+      <p>The 5km mountain trek to Chauragarh Mahadev (1,352m) is the group's physical and spiritual centrepiece. Rocky ascent through sal forest, ancient Shiva shrine at the summit, views of the Satpura basin. Not mandatory but highly recommended. Afternoon: Handi Khoh gorge viewpoint (300ft sheer drop). Evening: fire conversation about impermanence.</p>
+    </div>
+
+    <div class="itinerary-day">
+      <div class="day-label">Day 4 · June 5</div>
+      <div class="day-title">Rajat Prapat & free day</div>
+      <p>Morning: Rajat Prapat — India's highest waterfall at 350ft, a 5km forest walk to reach. Silver thread of water through dense jungle. Afternoon: completely free — some read, some explore the bazaar, some sleep. Evening: group activity (see below) — the Ashtavakra Gita reading circle.</p>
+    </div>
+
+    <div class="itinerary-day">
+      <div class="day-label">Day 5 · June 6</div>
+      <div class="day-title">Sunrise, farewells, departures</div>
+      <p>Pre-dawn wake-up for sunrise at Dhupgarh (highest point in Satpura, 1,352m). A moment the group will remember. Breakfast together. Shared jeeps to Pipariya by midday. Members board trains for their respective homes by afternoon.</p>
+    </div>
+
+    <h3>Practical tips & budget</h3>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-label">Train travel (avg, 2AC)</div>
+        <div class="budget-value">₹1,200–2,500</div>
+        <p>per person one-way</p>
+      </div>
+      <div class="budget-card">
+        <div class="budget-label">Stay (4 nights, guesthouse)</div>
+        <div class="budget-value">₹3,200–5,000</div>
+        <p>per person total</p>
+      </div>
+      <div class="budget-card">
+        <div class="budget-label">Food (5 days)</div>
+        <div class="budget-value">₹2,000–3,000</div>
+        <p>per person</p>
+      </div>
+      <div class="budget-card">
+        <div class="budget-label">Total per person</div>
+        <div class="budget-value">₹9,000–15,000</div>
+        <p>return + stay + food + activities</p>
+      </div>
+    </div>
+
+    <div style="margin-top:var(--space-3)">
+      <div class="detail-label">Best stay type</div>
+      <div class="detail-text">Forest Rest House at Bison Lodge (book via MPSTDC — affordable, atmospheric, inside forest). Hotel Highlands is a good mid-range backup. Book as a group block early — Pachmarhi has limited capacity.</div>
+
+      <div class="detail-label">What to pack for June</div>
+      <div class="detail-text">Light rain jacket or poncho (pre-monsoon showers are likely by Day 3–4). Light layers for evenings (22°C at night). Good walking shoes for forest trails. Mosquito repellent. Torch for early morning hike. Minimal luggage — jeeps and forest paths reward light packing.</div>
+
+      <div class="detail-label">Philosophical activity for the group</div>
+      <div class="detail-text">On Day 4 evening: an Ashtavakra Gita circle. Each person reads one verse aloud (original Sanskrit if comfortable, then Hindi/English). No commentary required — let the verse sit in the forest silence. Ashtavakra's dialogues are specifically about the person who thinks they need to seek — and the setting of Satpura's ancient forest, in June mist, makes that questioning feel completely real.</div>
+    </div>
+
+    <div class="tip" style="margin-top:var(--space-2)">✦ One final note: The Ashtavakra Gita opens with Janaka asking how liberation can be attained — and Ashtavakra's answer is essentially: stop seeking. Pachmarhi, like this group trip itself, is not a journey toward something. It is an arrival at what already is.
+    </div>
+  </section>
+</main>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById(id).classList.add('active');
+  var target = btn || (typeof event !== 'undefined' && event.target);
+  if (target) {
+    target.classList.add('active');
+    target.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>
